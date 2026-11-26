@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Katılımcı Profili · Vibe Coding</title>
+<meta name="description" content="Vibe coding eğitimi ön anketinin canlı özeti">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Düzen: tek kolon akış — üstte büyük sayı + çıkarımlar, altta soru soru dağılımlar, en altta beklentiler */
+:root{
+  --bg:#f5f4f8;--card:#ffffff;--text:#1b1a22;--muted:#6a6878;--line:#e4e2ec;
+  --accent:#5b4bdb;--accent-2:#8b7ff0;--accent-soft:#eeebff;--track:#efedf5;
+  --good:#1f8f5f;--warn:#b7791f;
+  --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121118;--card:#1b1a23;--text:#f1f0f6;--muted:#a3a1b3;--line:#2c2a38;
+  --accent:#9a8fff;--accent-2:#6f61e8;--accent-soft:#272447;--track:#25232f;
+  --good:#5fd39b;--warn:#f0b65a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121118;--card:#1b1a23;--text:#f1f0f6;--muted:#a3a1b3;--line:#2c2a38;
+  --accent:#9a8fff;--accent-2:#6f61e8;--accent-soft:#272447;--track:#25232f;
+  --good:#5fd39b;--warn:#f0b65a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--body)}
+main{max-width:1120px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.top h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin-top:6px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--muted);font-size:14px}
+.live{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 var(--good);animation:pulse 2s infinite}
+.live.err .dot{background:var(--warn);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 60%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}.bar i{transition:none!important}}
+a.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+:root[data-theme="dark"] a.btn{color:#121118}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) a.btn{color:#121118}}
+a.btn:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.hero{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:16px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.total{background:var(--accent);color:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}
+:root[data-theme="dark"] .total{color:#121118}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .total{color:#121118}}
+.total .n{font-family:var(--display);font-size:clamp(72px,10vw,112px);font-weight:700;line-height:.9;font-variant-numeric:tabular-nums}
+.total .l{font-size:16px;opacity:.9}
+.insights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.insights{grid-template-columns:1fr}}
+.ins{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;min-width:0}
+.ins b{font-family:var(--display);font-size:30px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums;min-width:68px}
+.ins p{margin:0;font-size:15px}
+.ins small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+
+.tips{background:var(--accent-soft);border-radius:16px;padding:18px 20px}
+.tips h2{font-size:18px;margin-bottom:10px}
+.tips ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+
+.section-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.section-h h2{font-size:22px}
+.section-h span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.card h3{font-size:17px}
+.card .sub{color:var(--muted);font-size:13px;margin:2px 0 14px}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.row .lab{font-size:14px;overflow-wrap:anywhere}
+.row .val{font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.row .val strong{color:var(--text);font-weight:600}
+.bar{grid-column:1/-1;height:10px;border-radius:999px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:var(--accent-2);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.row.top1 .bar i{background:var(--accent)}
+.row.zero .lab{color:var(--muted)}
+
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0;font-size:15px;position:relative;min-width:0;overflow-wrap:anywhere}
+.q::before{content:"“";font-family:var(--display);font-size:44px;line-height:1;color:var(--accent);display:block;height:22px}
+.empty{color:var(--muted)}
+footer{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
+.status{min-height:1.2em}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <div class="eyebrow">Vibe Coding Eğitimi · Ön Anket</div>
+      <h1>Bu sınıfta kimler var?</h1>
+    </div>
+    <div class="meta">
+      <span class="live" id="live"><span class="dot"></span><span id="liveTxt">Bağlanıyor…</span></span>
+      <a class="btn" href="./" target="_blank" rel="noopener">Ankete git ↗</a>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Özet">
+    <div class="total">
+      <div class="l">anketi dolduran katılımcı</div>
+      <div class="n" id="total">–</div>
+      <div class="l" id="totalSub">Veriler yükleniyor</div>
+    </div>
+    <div class="insights" id="insights"></div>
+  </section>
+
+  <section class="tips" id="tipsBox" hidden>
+    <h2>Eğitimi bu sınıfa göre ayarlamak için</h2>
+    <ul id="tips"></ul>
+  </section>
+
+  <section>
+    <div class="section-h"><h2>Soru soru dağılım</h2><span>Çoklu seçimli sorularda oranlar katılımcı sayısına göre</span></div>
+  </section>
+  <div class="grid" id="charts"></div>
+
+  <section>
+    <div class="section-h"><h2>Eğitimden beklentiler</h2><span id="qCount"></span></div>
+  </section>
+  <div class="quotes" id="quotes"></div>
+
+  <footer>
+    <span>İsimler bu sayfada gösterilmez. Sayfa 30 saniyede bir kendini yeniler.</span>
+    <span class="status" id="status"></span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var API = "https://script.google.com/macros/s/AKfycbx_T_GsUZlTDOGII6RuYpN6SYrwqrDAcebiXwdu0ol5HG_eTSX3AwZCIJzDiyfZ3NN6/exec?stats=1";
+
+  // Ankette sorulan sırayla seçenekler (0 alanlar da görünsün)
+  var Q = [
+    {k:"rol", t:"Rol", s:"Tek seçim", o:["Yazılım geliştirici","Ürün / proje yönetimi","Tasarım","Pazarlama / satış","Operasyon / İK / finans","Yönetici","Diğer"]},
+    {k:"kod_deneyimi", t:"Kodlama deneyimi", s:"Tek seçim", o:["Hiç yok","Temel","Orta","İleri"], keep:true},
+    {k:"ai_siklik", t:"Yapay zekâ kullanım sıklığı", s:"Tek seçim", o:["Hiç","Ayda birkaç kez","Haftada birkaç kez","Her gün"], keep:true},
+    {k:"vibe_durum", t:"Vibe coding ile ilişkisi", s:"Tek seçim", o:["Hiç duymadım","Duydum, denemedim","Birkaç kez denedim","Düzenli kullanıyorum"], keep:true},
+    {k:"araclar", t:"Kullandığı araçlar", s:"Çoklu seçim", multi:true, o:["ChatGPT","Claude","Gemini","GitHub Copilot","Cursor","Claude Code","Lovable / Bolt / v0","Hiçbiri"]},
+    {k:"hedefler", t:"Vibe coding ile ne yapmak istiyor?", s:"Çoklu seçim", multi:true, o:["İç araç / otomasyon","Web sitesi / landing page","Prototip / MVP","Veri analizi / dashboard","Mevcut kodlama işimi hızlandırmak","Sadece merak ediyorum"]},
+    {k:"bilgisayar", t:"Eğitimdeki bilgisayarı", s:"Tek seçim", o:["Mac","Windows","Linux","Henüz bilmiyorum"], keep:true},
+    {k:"format", t:"Tercih ettiği format", s:"Tek seçim", o:["Uygulamalı atölye","Sunum + canlı demo","Karışık"], keep:true}
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function pct(n,t){ return t ? Math.round(n*100/t) : 0; }
+  function c(d,k,v){ return (d.counts[k]||{})[v]||0; }
+  function sum(d,k,arr){ return arr.reduce(function(a,v){return a+c(d,k,v);},0); }
+  function topOf(d,k){ var o=d.counts[k]||{}, b=null; for (var x in o) if(!b||o[x]>o[b]) b=x; return b; }
+
+  function rowsFor(d,q){
+    var o = d.counts[q.k]||{}, list = q.o.slice();
+    Object.keys(o).forEach(function(x){ if(list.indexOf(x)<0) list.push(x); });
+    var items = list.map(function(x){ return {x:x,n:o[x]||0}; });
+    if (!q.keep) items.sort(function(a,b){ return b.n-a.n; });
+    items = items.filter(function(it){ return it.n>0 || q.keep; });
+    var max = Math.max.apply(null, items.map(function(i){return i.n;}).concat([1]));
+    return items.map(function(it){
+      var p = pct(it.n, d.toplam);
+      return '<div class="row'+(it.n===max&&it.n>0?' top1':'')+(it.n===0?' zero':'')+'">'+
+        '<span class="lab">'+esc(it.x)+'</span>'+
+        '<span class="val"><strong>'+it.n+'</strong> · %'+p+'</span>'+
+        '<span class="bar"><i style="width:'+(it.n/max*100)+'%"></i></span></div>';
+    }).join("");
+  }
+
+  function insights(d){
+    var t=d.toplam, out=[];
+    var noCode = sum(d,"kod_deneyimi",["Hiç yok","Temel"]);
+    out.push([pct(noCode,t), "kodlamaya yeni ya da temel seviyede", noCode+" / "+t+" kişi · Hiç yok + Temel"]);
+    var daily = c(d,"ai_siklik","Her gün");
+    out.push([pct(daily,t), "yapay zekâyı her gün kullanıyor", "Araçlar yabancı değil, yazılım üretmek yeni"]);
+    var notTried = sum(d,"vibe_durum",["Hiç duymadım","Duydum, denemedim"]);
+    out.push([pct(notTried,t), "vibe coding'i henüz hiç denememiş", notTried+" kişi için bu eğitim ilk deneyim"]);
+    var tg = topOf(d,"hedefler");
+    if (tg) out.push([pct(c(d,"hedefler",tg),t), "“"+tg+"” yapmak istiyor", "En çok istenen hedef"]);
+    $("insights").innerHTML = out.map(function(i){
+      return '<div class="ins"><b>%'+i[0]+'</b><p>'+esc(i[1])+'<small>'+esc(i[2])+'</small></p></div>';
+    }).join("");
+  }
+
+  function tips(d){
+    var t=d.toplam, L=[];
+    if (!t) { $("tipsBox").hidden = true; return; }
+    var noCode = pct(sum(d,"kod_deneyimi",["Hiç yok","Temel"]),t);
+    if (noCode>=50) L.push("Sınıfın %"+noCode+"'i kod yazmıyor ya da temel seviyede: terim kullanmadan, “ne istediğini anlat, AI yazsın” akışıyla başlayın.");
+    var win=c(d,"bilgisayar","Windows"), mac=c(d,"bilgisayar","Mac");
+    if (win>mac) L.push("Çoğunluk Windows'ta ("+win+" kişi, Mac "+mac+"): kurulum adımlarını önce Windows'ta gösterin.");
+    else if (mac>win) L.push("Çoğunluk Mac'te ("+mac+" kişi, Windows "+win+"): kurulum adımlarını önce Mac'te gösterin.");
+    var tg = topOf(d,"hedefler");
+    if (tg) L.push("Ana demo için en çok istenen hedefi seçin: "+tg+" ("+c(d,"hedefler",tg)+" kişi).");
+    var tf = topOf(d,"format");
+    if (tf) L.push("Format tercihi: "+tf+" önde. "+(tf!=="Sunum + canlı demo"?"Katılımcıların kendi bilgisayarında denediği bölümler ekleyin.":"Canlı demoya ağırlık verin."));
+    var cc=c(d,"araclar","Claude Code");
+    L.push("Claude Code'u şimdiye kadar "+cc+" kişi kullanmış; ilk kurulum ve ilk komut için zaman ayırın.");
+    $("tips").innerHTML = L.map(function(x){return "<li>"+esc(x)+"</li>";}).join("");
+    $("tipsBox").hidden = false;
+  }
+
+  function render(d){
+    var t = d.toplam || 0;
+    $("total").textContent = t;
+    $("totalSub").textContent = t ? ("Rol çeşitliliği: "+Object.keys(d.counts.rol||{}).length+" farklı alan") : "Henüz cevap yok";
+    insights(d); tips(d);
+    $("charts").innerHTML = Q.map(function(q){
+      return '<article class="card"><h3>'+esc(q.t)+'</h3><div class="sub">'+q.s+'</div><div class="rows">'+rowsFor(d,q)+'</div></article>';
+    }).join("");
+    var qs = (d.beklenti||[]).filter(function(s){ return s.replace(/[^\p{L}\p{N}]/gu,"").length>=4; });
+    $("qCount").textContent = qs.length+" yazılı cevap";
+    $("quotes").innerHTML = qs.length ? qs.slice().reverse().map(function(s){ return '<blockquote class="q">'+esc(s)+'</blockquote>'; }).join("")
+      : '<p class="empty">Henüz yazılı beklenti yok.</p>';
+  }
+
+  function load(){
+    fetch(API).then(function(r){ return r.json(); }).then(function(d){
+      if (!d || !d.ok) throw new Error("veri yok");
+      render(d);
+      $("live").classList.remove("err");
+      $("liveTxt").textContent = "Canlı · " + new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+      $("status").textContent = "";
+    }).catch(function(){
+      $("live").classList.add("err");
+      $("liveTxt").textContent = "Bağlantı yok, tekrar denenecek";
+    });
+  }
+  load();
+  setInterval(load, 30000);
+})();
+</script>
+</body>
+</html>

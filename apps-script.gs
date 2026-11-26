@@ -36,8 +36,40 @@ function doPost(e) {
   }
 }
 
-function doGet() {
+// ?stats=1 -> dashboard için özet (isimler paylaşılmaz)
+function doGet(e) {
+  if (e && e.parameter && e.parameter.stats) return json(stats());
   return json({ ok: true, service: 'vibe-coding-demo anket' });
+}
+
+const MULTI = { araclar: true, hedefler: true };
+
+function stats() {
+  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
+  const values = sheet ? sheet.getDataRange().getValues() : [];
+  const rows = values.slice(1).filter(function (r) {
+    return r[0] && String(r[1]).indexOf('TEST (Claude)') !== 0;
+  });
+  const counts = {};
+  FIELDS.forEach(function (f) { if (f !== 'ad' && f !== 'beklenti') counts[f] = {}; });
+  const beklenti = [];
+  const zaman = [];
+  rows.forEach(function (r) {
+    zaman.push(new Date(r[0]).toISOString());
+    FIELDS.forEach(function (f, i) {
+      const v = String(r[i + 1] || '').trim();
+      if (f === 'ad') return;
+      if (f === 'beklenti') { if (v) beklenti.push(v); return; }
+      if (!v) return;
+      const parts = MULTI[f] ? v.split(/,\s*(?![^()]*\))/) : [v];
+      parts.forEach(function (p) {
+        p = p.trim();
+        if (p) counts[f][p] = (counts[f][p] || 0) + 1;
+      });
+    });
+  });
+  return { ok: true, toplam: rows.length, guncelleme: new Date().toISOString(),
+           zaman: zaman, counts: counts, beklenti: beklenti };
 }
 
 // Diziyi virgülle birleştirir, uzunluğu sınırlar, formül enjeksiyonunu engeller
