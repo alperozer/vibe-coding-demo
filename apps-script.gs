@@ -1,8 +1,9 @@
-// Vibe Coding Ön Anketi -> Google Sheets (Sheet'e bağlı Apps Script)
-// Kurulum: Sheet > Uzantılar > Apps Script > bu kodu yapıştır > Kaydet
+// Vibe Coding Ön Anketi -> Google Sheets 
+// Kurulum: script.new > bu kodu yapıştır > Kaydet
 // Dağıt > Yeni dağıtım > Tür: Web uygulaması | Yürütme: Ben | Erişim: Herkes
 // Çıkan "/exec" URL'sini index.html'deki SHEET_URL'ye koy.
 
+const SPREADSHEET_ID = '1p3AhPMP3W6t_CIe8J0eANchAQaYX4HKBIKFBpwEaxNk';
 const SHEET_NAME = 'Cevaplar';
 const HEADERS = [
   'Zaman', 'Ad', 'Rol', 'Kodlama deneyimi', 'AI kullanım sıklığı',
@@ -19,7 +20,7 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const data = JSON.parse(e.postData.contents);
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
     const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(HEADERS);
