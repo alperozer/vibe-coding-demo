@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vibe Coding Anketi</title>
+<meta name="description" content="Vibe coding eğitimi öncesi kısa katılımcı anketi">
+<style>
+:root{
+  --bg:#f6f5f2;--card:#ffffff;--text:#1d1d1f;--muted:#6b6b70;--line:#e3e1dc;
+  --accent:#5b4bdb;--accent-ink:#ffffff;--accent-soft:#eeebff;--err:#c0392b;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141416;--card:#1d1d21;--text:#f2f2f4;--muted:#a0a0a8;--line:#2e2e34;
+    --accent:#8f83ff;--accent-ink:#141416;--accent-soft:#29264a;--err:#ff7b6b;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:680px;margin:0 auto;padding:40px 16px 80px}
+header h1{font-size:28px;line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
+header p{color:var(--muted);margin:0 0 28px}
+form{display:flex;flex-direction:column;gap:16px}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px;margin:0}
+legend{float:left;width:100%;padding:0;margin:0 0 12px;font-weight:600}
+legend small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.req{color:var(--accent)}
+.opts{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+  border-radius:999px;padding:8px 14px;cursor:pointer;user-select:none;font-size:15px}
+.opts input{accent-color:var(--accent);margin:0}
+.opts label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+input[type=text],textarea{clear:both;display:block;width:100%;font:inherit;color:var(--text);background:transparent;
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:96px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+fieldset.invalid{border-color:var(--err)}
+.msg{color:var(--err);font-size:14px;min-height:1.2em;margin:0}
+button{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;
+  border-radius:12px;padding:14px 20px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.done{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:40px 20px}
+.done h2{margin:0 0 8px}
+.done p{color:var(--muted);margin:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Vibe Coding Eğitimi Ön Anketi</h1>
+    <p>Eğitimi seviyenize ve ihtiyaçlarınıza göre hazırlayabilmemiz için 2 dakikanızı ayırır mısınız?</p>
+  </header>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>Adınız <small>İsteğe bağlı</small></legend>
+      <input type="text" name="ad" autocomplete="name" maxlength="80">
+    </fieldset>
+
+    <fieldset data-required>
+      <legend>Rolünüz <span class="req">*</span></legend>
+      <div class="opts">
+        <label><input type="radio" name="rol" value="Yazılım geliştirici">Yazılım geliştirici</label>
+        <label><input type="radio" name="rol" value="Ürün / proje yönetimi">Ürün / proje yönetimi</label>
+        <label><input type="radio" name="rol" value="Tasarım">Tasarım</label>
+        <label><input type="radio" name="rol" value="Pazarlama / satış">Pazarlama / satış</label>
+        <label><input type="radio" name="rol" value="Operasyon / İK / finans">Operasyon / İK / finans</label>
+        <label><input type="radio" name="rol" value="Yönetici">Yönetici</label>
+        <label><input type="radio" name="rol" value="Diğer">Diğer</label>
+      </div>
+    </fieldset>
+
+    <fieldset data-required>
+      <legend>Kodlama deneyiminiz <span class="req">*</span></legend>
+      <div class="opts">
+        <label><input type="radio" name="kod_deneyimi" value="Hiç yok">Hiç yok</label>
+        <label><input type="radio" name="kod_deneyimi" value="Temel">Temel (biraz HTML, Excel formülü vb.)</label>
+        <label><input type="radio" name="kod_deneyimi" value="Orta">Orta</label>
+        <label><input type="radio" name="kod_deneyimi" value="İleri">İleri</label>
+      </div>
+    </fieldset>
+
+    <fieldset data-required>
+      <legend>Yapay zekâ araçlarını ne sıklıkla kullanıyorsunuz? <span class="req">*</span></legend>
+      <div class="opts">
+        <label><input type="radio" name="ai_siklik" value="Hiç">Hiç</label>
+        <label><input type="radio" name="ai_siklik" value="Ayda birkaç kez">Ayda birkaç kez</label>
+        <label><input type="radio" name="ai_siklik" value="Haftada birkaç kez">Haftada birkaç kez</label>
+        <label><input type="radio" name="ai_siklik" value="Her gün">Her gün</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Hangi araçları kullandınız? <small>Birden fazla seçebilirsiniz</small></legend>
+      <div class="opts">
+        <label><input type="checkbox" name="araclar" value="ChatGPT">ChatGPT</label>
+        <label><input type="checkbox" name="araclar" value="Claude">Claude</label>
+        <label><input type="checkbox" name="araclar" value="Gemini">Gemini</label>
+        <label><input type="checkbox" name="araclar" value="GitHub Copilot">GitHub Copilot</label>
+        <label><input type="checkbox" name="araclar" value="Cursor">Cursor</label>
+        <label><input type="checkbox" name="araclar" value="Claude Code">Claude Code</label>
+        <label><input type="checkbox" name="araclar" value="Lovable / Bolt / v0">Lovable / Bolt / v0</label>
+        <label><input type="checkbox" name="araclar" value="Hiçbiri">Hiçbiri</label>
+      </div>
+    </fieldset>
+
+    <fieldset data-required>
+      <legend>Vibe coding ile ilginiz <span class="req">*</span></legend>
+      <div class="opts">
+        <label><input type="radio" name="vibe_durum" value="Hiç duymadım">Hiç duymadım</label>
+        <label><input type="radio" name="vibe_durum" value="Duydum, denemedim">Duydum, denemedim</label>
+        <label><input type="radio" name="vibe_durum" value="Birkaç kez denedim">Birkaç kez denedim</label>
+        <label><input type="radio" name="vibe_durum" value="Düzenli kullanıyorum">Düzenli kullanıyorum</label>
+      </div>
+    </fieldset>
+
+    <fieldset data-required>
+      <legend>Vibe coding ile ne yapmak istersiniz? <span class="req">*</span> <small>Birden fazla seçebilirsiniz</small></legend>
+      <div class="opts">
+        <label><input type="checkbox" name="hedefler" value="İç araç / otomasyon">İç araç / otomasyon</label>
+        <label><input type="checkbox" name="hedefler" value="Web sitesi / landing page">Web sitesi / landing page</label>
+        <label><input type="checkbox" name="hedefler" value="Prototip / MVP">Prototip / MVP</label>
+        <label><input type="checkbox" name="hedefler" value="Veri analizi / dashboard">Veri analizi / dashboard</label>
+        <label><input type="checkbox" name="hedefler" value="Mevcut kodlama işimi hızlandırmak">Mevcut kodlama işimi hızlandırmak</label>
+        <label><input type="checkbox" name="hedefler" value="Sadece merak ediyorum">Sadece merak ediyorum</label>
+      </div>
+    </fieldset>
+
+    <fieldset data-required>
+      <legend>Eğitimde hangi bilgisayarı kullanacaksınız? <span class="req">*</span></legend>
+      <div class="opts">
+        <label><input type="radio" name="bilgisayar" value="Mac">Mac</label>
+        <label><input type="radio" name="bilgisayar" value="Windows">Windows</label>
+        <label><input type="radio" name="bilgisayar" value="Linux">Linux</label>
+        <label><input type="radio" name="bilgisayar" value="Henüz bilmiyorum">Henüz bilmiyorum</label>
+      </div>
+    </fieldset>
+
+    <fieldset data-required>
+      <legend>Hangi format size daha uygun? <span class="req">*</span></legend>
+      <div class="opts">
+        <label><input type="radio" name="format" value="Uygulamalı atölye">Uygulamalı atölye</label>
+        <label><input type="radio" name="format" value="Sunum + canlı demo">Sunum + canlı demo</label>
+        <label><input type="radio" name="format" value="Karışık">Karışık</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Eğitimden beklentiniz nedir? <small>Aklınızdaki bir proje fikri varsa yazın</small></legend>
+      <textarea name="beklenti" maxlength="2000"></textarea>
+    </fieldset>
+
+    <p class="msg" id="msg" role="alert"></p>
+    <button type="submit" id="btn">Gönder</button>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <h2>Teşekkürler!</h2>
+    <p>Cevabınız kaydedildi. Eğitimde görüşmek üzere.</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  // Google Apps Script web uygulaması adresi (Dağıt > Yeni dağıtım > Web uygulaması)
+  var SHEET_URL = "__SHEET_URL__";
+
+  var form = document.getElementById("f");
+  var msg = document.getElementById("msg");
+  var btn = document.getElementById("btn");
+  var done = document.getElementById("done");
+
+  function showDone(){ form.hidden = true; done.hidden = false; window.scrollTo(0,0); }
+  try { if (localStorage.getItem("vibe_demo_anket_gonderildi")) showDone(); } catch(e){}
+
+  form.addEventListener("change", function(e){
+    var fs = e.target.closest("fieldset");
+    if (fs) fs.classList.remove("invalid");
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    msg.textContent = "";
+    var bad = null;
+    form.querySelectorAll("fieldset[data-required]").forEach(function(fs){
+      if (!fs.querySelector("input:checked")) { fs.classList.add("invalid"); bad = bad || fs; }
+    });
+    if (bad) { msg.textContent = "Lütfen işaretli soruları cevaplayın."; bad.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+
+    var fd = new FormData(form);
+    var props = {
+      ad: (fd.get("ad") || "").trim(),
+      rol: fd.get("rol"),
+      kod_deneyimi: fd.get("kod_deneyimi"),
+      ai_siklik: fd.get("ai_siklik"),
+      araclar: fd.getAll("araclar"),
+      vibe_durum: fd.get("vibe_durum"),
+      hedefler: fd.getAll("hedefler"),
+      bilgisayar: fd.get("bilgisayar"),
+      format: fd.get("format"),
+      beklenti: (fd.get("beklenti") || "").trim()
+    };
+
+    btn.disabled = true; btn.textContent = "Gönderiliyor…";
+    // text/plain: tarayıcı ön kontrol (CORS preflight) yapmaz, Apps Script bunu kabul eder
+    fetch(SHEET_URL, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify(props)
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if (!res || !res.ok) throw new Error("kaydedilemedi");
+      try { localStorage.setItem("vibe_demo_anket_gonderildi", "1"); } catch(e){}
+      showDone();
+    }).catch(function(){
+      msg.textContent = "Cevabınız gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.";
+      btn.disabled = false; btn.textContent = "Gönder";
+    });
+  });
+})();
+</script>
+</body>
+</html>
